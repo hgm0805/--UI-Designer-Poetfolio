@@ -1,3 +1,5 @@
+import { sitePath } from '@/data/site-path';
+
 export function WorkExperienceSection() {
   return (
     <section
@@ -8,7 +10,7 @@ export function WorkExperienceSection() {
     >
       <img
         data-water-source
-        src="/work-experience-139.webp"
+        src={sitePath('/work-experience-139.webp')}
         alt="工作经历与项目经历"
         className="block h-auto max-h-[100svh] w-full object-contain"
       />

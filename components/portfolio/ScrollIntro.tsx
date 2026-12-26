@@ -1,5 +1,7 @@
 'use client';
 
+import { sitePath } from '@/data/site-path';
+
 import { useEffect, useRef } from 'react';
 
 import { useViewportVideo } from '@/components/media/ViewportVideo';
@@ -229,8 +231,8 @@ export function ScrollIntro() {
             ref={videoRef}
             data-water-source
             className="absolute inset-0 h-full w-full object-cover"
-            src="/intro-scrub-1080p.mp4"
-            poster="/intro-poster-1080p.jpg"
+            src={sitePath('/intro-scrub-1080p.mp4')}
+            poster={sitePath('/intro-poster-1080p.jpg')}
             width={1920}
             height={1080}
             playsInline
@@ -271,7 +273,7 @@ export function ScrollIntro() {
                   className="block h-auto w-full select-none"
                   draggable={false}
                   height={5700}
-                  src="/intro-cover-2026.png"
+                  src={sitePath('/intro-cover-2026.png')}
                   width={9840}
                 />
               </div>
@@ -301,7 +303,7 @@ export function ScrollIntro() {
                   className="block h-auto w-full select-none"
                   draggable={false}
                   height={1956}
-                  src="/intro-text-about.png"
+                  src={sitePath('/intro-text-about.png')}
                   width={2716}
                 />
               </div>
@@ -315,7 +317,7 @@ export function ScrollIntro() {
               className="block h-auto w-full select-none"
               draggable={false}
               height={1128}
-              src="/intro-signature.png"
+              src={sitePath('/intro-signature.png')}
               width={8556}
             />
           </div>

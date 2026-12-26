@@ -1,5 +1,7 @@
 'use client';
 
+import { sitePath } from '@/data/site-path';
+
 import type { CSSProperties, MouseEvent } from 'react';
 import { useEffect, useState } from 'react';
 
@@ -56,7 +58,7 @@ export function FeaturedSection() {
     setIsLeaving(true);
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => window.location.assign(href), reduceMotion ? 0 : 280);
+    window.setTimeout(() => window.location.assign(sitePath(href)), reduceMotion ? 0 : 280);
   };
 
   return (
@@ -69,7 +71,7 @@ export function FeaturedSection() {
       <div className="featured-stage project-overview" aria-label="Project Experience 项目经历">
         <img
           data-water-source
-          src="/project-overview-default.webp"
+          src={sitePath('/project-overview-default.webp')}
           alt="多个项目，多个复杂问题的解法。"
           className="featured-stage__background"
         />
@@ -78,7 +80,7 @@ export function FeaturedSection() {
         {interactiveProjects.map((project, index) => (
           <a
             key={project.number}
-            href={project.href}
+            href={sitePath(project.href)}
             aria-label={`查看 ${project.number} ${project.title}`}
             className="project-overview__card"
             style={{ '--card-x': `${(133 + 1020 * index) / (4256 - 931) * 100}%` } as CSSProperties}

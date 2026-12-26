@@ -1,3 +1,5 @@
+import { sitePath } from '@/data/site-path';
+
 export function ContactSection() {
   return (
     <section
@@ -8,7 +10,7 @@ export function ContactSection() {
       <div className="contact-stage">
         <img
           data-water-source
-          src="/last-page.png"
+          src={sitePath('/last-page.png')}
           alt="联系与合作页面设计稿"
           className="absolute inset-0 block h-full w-full object-contain"
         />
@@ -19,7 +21,7 @@ export function ContactSection() {
         >
           <div className="contact-marquee-track">
             <img
-              src="/contact-marquee.png"
+              src={sitePath('/contact-marquee.png')}
               alt=""
               className="block h-full w-auto max-w-none shrink-0 select-none"
               draggable={false}
@@ -27,7 +29,7 @@ export function ContactSection() {
               width={32768}
             />
             <img
-              src="/contact-marquee.png"
+              src={sitePath('/contact-marquee.png')}
               alt=""
               className="block h-full w-auto max-w-none shrink-0 select-none"
               draggable={false}

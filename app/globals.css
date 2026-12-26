@@ -205,7 +205,7 @@ button {
   position: absolute;
   width: 0;
   height: 0;
-  background-image: url('/project-overview-hover.webp');
+  background-image: var(--overview-hover);
 }
 
 .project-overview__grid {
@@ -234,7 +234,7 @@ button {
 .project-overview__hover {
   inset: 0;
   opacity: 0;
-  background: url('/project-overview-hover.webp') var(--card-x) 88.52% / 457.14% 193.85% no-repeat;
+  background: var(--overview-hover) var(--card-x) 88.52% / 457.14% 193.85% no-repeat;
   clip-path: inset(42.4% 0 0);
   transition: opacity 300ms ease;
 }
@@ -262,11 +262,11 @@ button {
 }
 
 .project-overview__arrow::before {
-  background-image: url('/project-overview-default.webp');
+  background-image: var(--overview-default);
 }
 
 .project-overview__arrow::after {
-  background-image: url('/project-overview-hover.webp');
+  background-image: var(--overview-hover);
   opacity: 0;
   transform: rotate(-450deg);
 }
@@ -318,7 +318,7 @@ button {
 
   .project-overview__card {
     aspect-ratio: 931 / 1235;
-    background: url('/project-overview-default.webp') var(--card-x) 88.52% / 457.14% 193.85% no-repeat;
+    background: var(--overview-default) var(--card-x) 88.52% / 457.14% 193.85% no-repeat;
   }
 }
 

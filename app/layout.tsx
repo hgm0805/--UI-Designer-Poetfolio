@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
+import { sitePath } from '@/data/site-path';
 import { WaterDistortion } from '@/components/portfolio/WaterDistortion';
 import './globals.css';
 
@@ -14,7 +16,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body>
+      <body style={{
+        '--overview-default': `url("${sitePath('/project-overview-default.webp')}")`,
+        '--overview-hover': `url("${sitePath('/project-overview-hover.webp')}")`,
+      } as CSSProperties}>
         {children}
         <WaterDistortion />
       </body>

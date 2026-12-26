@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 
+import { sitePath } from '@/data/site-path';
+
 import { ProjectVideo } from '@/components/projects/ProjectVideo';
 import { ProjectGalleryReveal } from '@/components/projects/ProjectGalleryReveal';
 import { ViewportVideo } from '@/components/media/ViewportVideo';
@@ -22,7 +24,7 @@ export function ProjectPlaceholderPage({
   return (
     <main className="project-detail-page">
       <header className="project-detail-header" data-water-surface>
-        <a className="project-detail-back" href="/#featured">
+        <a className="project-detail-back" href={sitePath('/#featured')}>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M19 12H5m7-7-7 7 7 7" />
           </svg>
@@ -43,9 +45,9 @@ export function ProjectPlaceholderPage({
           {title}
         </h1>
         {video ? (
-          <ProjectVideo poster={image} src={video} title={title} />
+          <ProjectVideo poster={sitePath(image)} src={sitePath(video)} title={title} />
         ) : (
-          <img data-water-source src={image} alt={`${title} 项目封面`} />
+          <img data-water-source src={sitePath(image)} alt={`${title} 项目封面`} />
         )}
       </section>
 
@@ -67,7 +69,7 @@ export function ProjectPlaceholderPage({
                   <ViewportVideo
                     data-water-source
                     className="project-detail-gallery__video"
-                    src={item.src}
+                    src={sitePath(item.src)}
                     loop
                     playsInline
                     preload="auto"
@@ -77,7 +79,7 @@ export function ProjectPlaceholderPage({
                 ) : (
                   <img
                     data-water-source
-                    src={item.src}
+                    src={sitePath(item.src)}
                     alt={item.alt ?? `${title} 项目页面 ${index + 1}`}
                     className="project-detail-gallery__image"
                     loading={index === 0 ? 'eager' : 'lazy'}
